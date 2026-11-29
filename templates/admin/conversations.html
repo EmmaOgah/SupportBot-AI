@@ -1,0 +1,39 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Conversations{% endblock %}
+{% block admin_content %}
+<div class="page-head">
+    <h1>Conversations</h1>
+    <form method="get" class="inline-form">
+        <select name="status" onchange="this.form.submit()">
+            <option value="">All statuses</option>
+            {% for option in ['open', 'escalated', 'closed'] %}
+                <option value="{{ option }}" {% if status == option %}selected{% endif %}>
+                    {{ option | title }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+    <tr><th>ID</th><th>Customer</th><th>Status</th><th>Messages</th>
+        <th>Started</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for row in conversations %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.full_name }}<br><span class="muted">{{ row.email }}</span></td>
+            <td>{{ row.status | title }}</td>
+            <td>{{ row.message_count }}</td>
+            <td>{{ row.started_at.strftime('%d %b %Y %H:%M') }}</td>
+            <td><a class="btn btn-ghost"
+                   href="{{ url_for('admin.conversation_detail', conversation_id=row.id) }}">View</a></td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6" class="muted">No conversations recorded.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

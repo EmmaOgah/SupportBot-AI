@@ -1,0 +1,10 @@
+Flask
+Werkzeug
+PyMySQL
+python-dotenv
+scikit-learn
+numpy
+pandas
+matplotlib
+seaborn
+nltk

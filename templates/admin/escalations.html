@@ -1,0 +1,52 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Escalations{% endblock %}
+{% block admin_content %}
+<div class="page-head">
+    <h1>Escalations</h1>
+    <form method="get" class="inline-form">
+        <select name="status" onchange="this.form.submit()">
+            <option value="">All statuses</option>
+            {% for option in ['open', 'in_progress', 'resolved'] %}
+                <option value="{{ option }}" {% if status == option %}selected{% endif %}>
+                    {{ option.replace('_', ' ') | title }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+    <tr><th>ID</th><th>Customer</th><th>Reason</th><th>Query</th>
+        <th>Status</th><th>Created</th><th>Update</th></tr>
+    </thead>
+    <tbody>
+    {% for row in escalations %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.full_name }}<br><span class="muted">{{ row.email }}</span></td>
+            <td>{{ row.reason }}</td>
+            <td>{{ row.query_text }}</td>
+            <td>{{ row.status.replace('_', ' ') | title }}</td>
+            <td>{{ row.created_at.strftime('%d %b %Y %H:%M') }}</td>
+            <td>
+                <form method="post" action="{{ url_for('admin.escalation_status', escalation_id=row.id) }}"
+                      class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <select name="status">
+                        {% for option in ['open', 'in_progress', 'resolved'] %}
+                            <option value="{{ option }}" {% if row.status == option %}selected{% endif %}>
+                                {{ option.replace('_', ' ') | title }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-secondary small">Save</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="7" class="muted">No escalation requests recorded.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

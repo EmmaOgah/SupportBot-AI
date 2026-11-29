@@ -1,0 +1,106 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Evaluation{% endblock %}
+{% block admin_content %}
+<h1>Chatbot Performance Evaluation</h1>
+
+<section class="card">
+    <h3>Add evaluation sample</h3>
+    <p class="muted">Each sample is a customer query with its correct FAQ. The engine
+       is scored against these samples using accuracy, precision, recall and F1.</p>
+    <form method="post" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="text" name="query_text" maxlength="500" required
+               placeholder="Customer query" class="grow">
+        <select name="expected_faq_id" required>
+            <option value="">Select expected FAQ</option>
+            {% for faq in faqs %}
+                <option value="{{ faq.id }}">{{ faq.question }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Add sample</button>
+    </form>
+</section>
+
+{% if results.has_data %}
+<section class="metrics">
+    <div class="metric"><span>Samples</span><strong>{{ results.samples }}</strong></div>
+    <div class="metric"><span>Accuracy</span><strong>{{ results.accuracy }}</strong></div>
+    <div class="metric"><span>Precision (macro)</span><strong>{{ results.precision_macro }}</strong></div>
+    <div class="metric"><span>Recall (macro)</span><strong>{{ results.recall_macro }}</strong></div>
+    <div class="metric"><span>F1 (macro)</span><strong>{{ results.f1_macro }}</strong></div>
+    <div class="metric"><span>F1 (weighted)</span><strong>{{ results.f1_weighted }}</strong></div>
+    <div class="metric"><span>Avg. confidence</span><strong>{{ results.average_confidence }}</strong></div>
+    <div class="metric"><span>Fallback rate</span><strong>{{ results.fallback_rate }}%</strong></div>
+</section>
+
+<section class="card">
+    <h3>Per-class metrics</h3>
+    <table class="table">
+        <thead><tr><th>FAQ</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead>
+        <tbody>
+        {% for row in results.per_class %}
+            <tr>
+                <td>{{ row.faq }}</td>
+                <td>{{ row.precision }}</td>
+                <td>{{ row.recall }}</td>
+                <td>{{ row.f1 }}</td>
+                <td>{{ row.support }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h3>Prediction detail</h3>
+    <table class="table">
+        <thead><tr><th>Query</th><th>Expected</th><th>Predicted</th><th>Confidence</th><th>Correct</th></tr></thead>
+        <tbody>
+        {% for row in results.details %}
+            <tr>
+                <td>{{ row.query }}</td>
+                <td>{{ row.expected }}</td>
+                <td>{{ row.predicted }}</td>
+                <td>{{ row.confidence }}</td>
+                <td>{{ 'Yes' if row.correct else 'No' }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% else %}
+<section class="card">
+    <p class="muted">No evaluation samples have been added yet. Add samples above to
+       generate performance metrics.</p>
+</section>
+{% endif %}
+
+<section class="card">
+    <h3>Stored samples</h3>
+    <table class="table">
+        <thead><tr><th>Query</th><th>Expected FAQ</th><th>Added</th><th></th></tr></thead>
+        <tbody>
+        {% for sample in samples %}
+            <tr>
+                <td>{{ sample.query_text }}</td>
+                <td>{{ sample.expected_question }}</td>
+                <td>{{ sample.created_at.strftime('%d %b %Y') }}</td>
+                <td>
+                    <form method="post"
+                          action="{{ url_for('admin.evaluation_delete', sample_id=sample.id) }}"
+                          data-confirm="Remove this sample?">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-danger small">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4" class="muted">No samples stored.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

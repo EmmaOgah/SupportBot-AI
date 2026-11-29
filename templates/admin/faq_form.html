@@ -1,0 +1,65 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit FAQ' if faq else 'New FAQ' }}{% endblock %}
+{% block admin_content %}
+<h1>{{ 'Edit FAQ' if faq else 'New FAQ' }}</h1>
+
+<form method="post" class="card form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="category">Category</label>
+    <input id="category" name="category" type="text" maxlength="80" required
+           value="{{ values.category }}">
+    <p class="field-error">{{ errors.category or '' }}</p>
+
+    <label for="question">Question</label>
+    <input id="question" name="question" type="text" maxlength="500" required
+           value="{{ values.question }}">
+    <p class="field-error">{{ errors.question or '' }}</p>
+
+    <label for="answer">Answer</label>
+    <textarea id="answer" name="answer" rows="6" required>{{ values.answer }}</textarea>
+    <p class="field-error">{{ errors.answer or '' }}</p>
+
+    <label class="checkbox">
+        <input type="checkbox" name="is_active" {% if values.is_active %}checked{% endif %}>
+        Active in the knowledge base
+    </label>
+
+    <button type="submit" class="btn btn-primary">Save FAQ</button>
+    <a class="btn btn-ghost" href="{{ url_for('admin.faqs') }}">Cancel</a>
+</form>
+
+{% if faq %}
+<section class="card">
+    <h3>Alternative phrasings</h3>
+    <p class="muted">These phrasings are vectorised alongside the main question and
+       improve recognition of paraphrased customer queries.</p>
+
+    <form method="post" action="{{ url_for('admin.pattern_create', faq_id=faq.id) }}" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="text" name="pattern" maxlength="500" required
+               placeholder="e.g. When are you open?">
+        <button type="submit" class="btn btn-secondary">Add phrasing</button>
+    </form>
+
+    <ul class="pattern-list">
+        {% for pattern in patterns %}
+            <li>
+                <span>{{ pattern.pattern }}</span>
+                <form method="post" action="{{ url_for('admin.pattern_delete', pattern_id=pattern.id) }}"
+                      data-confirm="Remove this phrasing?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="faq_id" value="{{ faq.id }}">
+                    <button type="submit" class="btn btn-danger small">Remove</button>
+                </form>
+            </li>
+        {% else %}
+            <li class="muted">No alternative phrasings yet.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

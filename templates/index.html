@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}SupportBot AI - Intelligent Customer Service{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>SupportBot AI</h1>
+    <p>Automated customer support with natural language understanding,
+       order tracking and human escalation.</p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create account</a>
+        <a class="btn btn-secondary" href="{{ url_for('auth.login') }}">Sign in</a>
+    </div>
+</section>
+
+<section class="grid-3">
+    <article class="card">
+        <h3>FAQ understanding</h3>
+        <p>TF-IDF vectorisation and cosine similarity match paraphrased questions
+           to the knowledge base.</p>
+    </article>
+    <article class="card">
+        <h3>Order tracking</h3>
+        <p>Send an order code in the format ORD-YYYY-NNNN to receive the current
+           status stored in the database.</p>
+    </article>
+    <article class="card">
+        <h3>Analytics</h3>
+        <p>Administrators review conversation volumes, top intents, fallback
+           questions and escalation rates.</p>
+    </article>
+</section>
+{% endblock %}

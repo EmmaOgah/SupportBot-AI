@@ -1,0 +1,40 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Orders{% endblock %}
+{% block admin_content %}
+<div class="page-head">
+    <h1>Orders</h1>
+    <a class="btn btn-primary" href="{{ url_for('admin.order_create') }}">Add order</a>
+</div>
+
+<table class="table">
+    <thead>
+    <tr><th>Code</th><th>Customer</th><th>Email</th><th>Status</th>
+        <th>Total</th><th>Placed</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for order in orders %}
+        <tr>
+            <td>{{ order.order_code }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.customer_email }}</td>
+            <td>{{ order.status.replace('_', ' ') | title }}</td>
+            <td>{{ order.total_amount }}</td>
+            <td>{{ order.placed_at.strftime('%d %b %Y') }}</td>
+            <td class="row-actions">
+                <a class="btn btn-ghost" href="{{ url_for('admin.order_edit', order_id=order.id) }}">Edit</a>
+                <form method="post" action="{{ url_for('admin.order_delete', order_id=order.id) }}"
+                      data-confirm="Delete this order record?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="7" class="muted">No order records yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

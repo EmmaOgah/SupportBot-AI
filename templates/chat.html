@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Chat - SupportBot AI{% endblock %}
+{% block content %}
+<div class="chat-wrapper" id="chat-wrapper"
+     data-conversation-id="{{ conversation.id }}">
+    <div class="chat-header">
+        <div>
+            <h2>SupportBot AI</h2>
+            <span class="muted">Conversation #{{ conversation.id }} &middot; {{ conversation.status }}</span>
+        </div>
+        <div class="chat-actions">
+            <button id="new-conversation" class="btn btn-ghost" type="button">New conversation</button>
+            <button id="escalate" class="btn btn-secondary" type="button">Talk to a human</button>
+        </div>
+    </div>
+
+    <div id="chat-log" class="chat-log">
+        {% for message in messages %}
+            <div class="msg msg-{{ message.sender }}">
+                <div class="bubble">{{ message.content }}</div>
+                {% if message.sender == 'bot' and message.confidence is not none %}
+                    <div class="meta">
+                        confidence {{ '%.2f'|format(message.confidence|float) }}
+                        {% if message.intent_category %} &middot; {{ message.intent_category }}{% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <form id="chat-form" class="chat-form" autocomplete="off">
+        <input id="chat-input" type="text" maxlength="1000" required
+               placeholder="Type your message..." aria-label="Message">
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

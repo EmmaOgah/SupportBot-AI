@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Register - SupportBot AI{% endblock %}
+{% block content %}
+<section class="card narrow">
+    <h1>Create your account</h1>
+
+    <form method="post" novalidate id="register-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" type="text" required maxlength="80"
+               value="{{ values.full_name }}" autocomplete="name">
+        <p class="field-error" data-error-for="full_name">{{ errors.full_name or '' }}</p>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" required maxlength="190"
+               value="{{ values.email }}" autocomplete="email">
+        <p class="field-error" data-error-for="email">{{ errors.email or '' }}</p>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required
+               maxlength="64" autocomplete="new-password">
+        <p class="field-error" data-error-for="password">
+            {% if errors.password %}{{ errors.password | join(' ') }}{% endif %}
+        </p>
+        <ul class="rules" id="password-rules">
+            <li data-rule="length">At least 8 characters</li>
+            <li data-rule="upper">One uppercase letter</li>
+            <li data-rule="lower">One lowercase letter</li>
+            <li data-rule="digit">One digit</li>
+            <li data-rule="special">One special character</li>
+        </ul>
+
+        <label for="confirm_password">Confirm password</label>
+        <input id="confirm_password" name="confirm_password" type="password" required
+               maxlength="64" autocomplete="new-password">
+        <p class="field-error" data-error-for="confirm_password">
+            {{ errors.confirm_password or '' }}
+        </p>
+
+        <button type="submit" class="btn btn-primary full">Create account</button>
+    </form>
+
+    <p class="muted">Already registered?
+        <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

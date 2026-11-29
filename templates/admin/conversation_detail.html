@@ -1,0 +1,29 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Conversation #{{ conversation.id }}{% endblock %}
+{% block admin_content %}
+<div class="page-head">
+    <h1>Conversation #{{ conversation.id }}</h1>
+    <a class="btn btn-ghost" href="{{ url_for('admin.conversations') }}">Back</a>
+</div>
+
+<p class="muted">Status: {{ conversation.status | title }} &middot;
+   Started {{ conversation.started_at.strftime('%d %b %Y %H:%M') }} &middot;
+   {{ conversation.message_count }} messages</p>
+
+<div class="transcript">
+    {% for message in messages %}
+        <div class="msg msg-{{ message.sender }}">
+            <div class="bubble">{{ message.content }}</div>
+            <div class="meta">
+                {{ message.created_at.strftime('%d %b %Y %H:%M') }}
+                {% if message.matched_faq_id %} &middot; FAQ #{{ message.matched_faq_id }}{% endif %}
+                {% if message.intent_category %} &middot; {{ message.intent_category }}{% endif %}
+                {% if message.confidence is not none %} &middot; confidence {{ '%.3f'|format(message.confidence|float) }}{% endif %}
+                {% if message.is_fallback %} &middot; fallback{% endif %}
+            </div>
+        </div>
+    {% else %}
+        <p class="muted">This conversation has no messages.</p>
+    {% endfor %}
+</div>
+{% endblock %}

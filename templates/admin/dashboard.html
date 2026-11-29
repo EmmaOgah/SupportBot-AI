@@ -1,0 +1,62 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block admin_content %}
+<h1>Analytics Dashboard</h1>
+
+<div class="metrics">
+    <div class="metric"><span>Conversations</span><strong>{{ metrics.total_conversations }}</strong></div>
+    <div class="metric"><span>Messages</span><strong>{{ metrics.total_messages }}</strong></div>
+    <div class="metric"><span>Registered users</span><strong>{{ metrics.total_users }}</strong></div>
+    <div class="metric"><span>Open conversations</span><strong>{{ metrics.open_conversations }}</strong></div>
+    <div class="metric"><span>Resolution rate</span><strong>{{ metrics.resolution_rate }}%</strong></div>
+    <div class="metric"><span>Escalation rate</span><strong>{{ metrics.escalation_rate }}%</strong></div>
+    <div class="metric"><span>Fallback rate</span><strong>{{ metrics.fallback_rate }}%</strong></div>
+    <div class="metric"><span>Avg. confidence</span><strong>{{ metrics.average_confidence }}</strong></div>
+</div>
+
+<div class="charts">
+    <figure class="card">
+        <img alt="Conversations per day" src="data:image/png;base64,{{ charts.trend }}">
+    </figure>
+    <figure class="card">
+        <img alt="Top matched FAQs" src="data:image/png;base64,{{ charts.faqs }}">
+    </figure>
+    <figure class="card">
+        <img alt="Intent category distribution" src="data:image/png;base64,{{ charts.categories }}">
+    </figure>
+</div>
+
+<div class="grid-2">
+    <section class="card">
+        <h3>Most frequently matched FAQs</h3>
+        <table class="table">
+            <thead><tr><th>Question</th><th>Category</th><th>Hits</th></tr></thead>
+            <tbody>
+            {% for row in top_faqs %}
+                <tr><td>{{ row.question }}</td><td>{{ row.category }}</td><td>{{ row.hits }}</td></tr>
+            {% else %}
+                <tr><td colspan="3" class="muted">No matched FAQs recorded yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h3>Unanswered queries</h3>
+        <table class="table">
+            <thead><tr><th>Query</th><th>Confidence</th><th>Date</th></tr></thead>
+            <tbody>
+            {% for row in unanswered %}
+                <tr>
+                    <td>{{ row.content }}</td>
+                    <td>{{ '%.3f'|format(row.confidence|float) if row.confidence is not none else '-' }}</td>
+                    <td>{{ row.created_at.strftime('%d %b %Y %H:%M') }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3" class="muted">No unanswered queries recorded.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit order' if order else 'New order' }}{% endblock %}
+{% block admin_content %}
+<h1>{{ 'Edit order' if order else 'New order' }}</h1>
+
+<form method="post" class="card form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="order_code">Order code (ORD-YYYY-NNNN)</label>
+    <input id="order_code" name="order_code" type="text" required maxlength="40"
+           value="{{ values.order_code }}">
+    <p class="field-error">{{ errors.order_code or '' }}</p>
+
+    <label for="customer_name">Customer name</label>
+    <input id="customer_name" name="customer_name" type="text" required maxlength="120"
+           value="{{ values.customer_name }}">
+    <p class="field-error">{{ errors.customer_name or '' }}</p>
+
+    <label for="customer_email">Customer email</label>
+    <input id="customer_email" name="customer_email" type="email" required maxlength="190"
+           value="{{ values.customer_email }}">
+    <p class="field-error">{{ errors.customer_email or '' }}</p>
+
+    <label for="status">Status</label>
+    <select id="status" name="status">
+        {% for option in ['processing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'] %}
+            <option value="{{ option }}" {% if values.status == option %}selected{% endif %}>
+                {{ option.replace('_', ' ') | title }}
+            </option>
+        {% endfor %}
+    </select>
+    <p class="field-error">{{ errors.status or '' }}</p>
+
+    <label for="items_summary">Items summary</label>
+    <input id="items_summary" name="items_summary" type="text" required maxlength="500"
+           value="{{ values.items_summary }}">
+    <p class="field-error">{{ errors.items_summary or '' }}</p>
+
+    <label for="total_amount">Total amount</label>
+    <input id="total_amount" name="total_amount" type="number" step="0.01" min="0.01"
+           required value="{{ values.total_amount }}">
+    <p class="field-error">{{ errors.total_amount or '' }}</p>
+
+    <label for="placed_at">Placed at</label>
+    <input id="placed_at" name="placed_at" type="datetime-local" required
+           value="{{ values.placed_at }}">
+    <p class="field-error">{{ errors.placed_at or '' }}</p>
+
+    <label for="expected_delivery">Expected delivery (optional)</label>
+    <input id="expected_delivery" name="expected_delivery" type="date"
+           value="{{ values.expected_delivery }}">
+
+    <button type="submit" class="btn btn-primary">Save order</button>
+    <a class="btn btn-ghost" href="{{ url_for('admin.orders') }}">Cancel</a>
+</form>
+{% endblock %}
