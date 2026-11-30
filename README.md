@@ -1,72 +1,269 @@
 # SupportBot AI
 
-Intelligent customer service chatbot with NLP-based FAQ matching, order tracking,
-human escalation and an administrative analytics dashboard.
+An intelligent customer service chatbot powered by Natural Language Processing (NLP), designed to automate customer support, answer frequently asked questions, track orders, manage customer interactions, and provide administrative analytics.
 
-## Technology
+## Project Overview
 
-Python, Flask, scikit-learn (TF-IDF + cosine similarity), NLTK, MySQL (XAMPP),
-pandas, NumPy, Matplotlib, Seaborn, HTML5/CSS3/JavaScript.
+SupportBot AI is a web-based customer support system that combines NLP-powered FAQ matching with customer account management, order tracking, human support escalation, and an administrative dashboard.
 
-## Requirements
+The chatbot uses TF-IDF vectorization and cosine similarity to identify the most relevant responses from its knowledge base, helping customers receive automated answers to common questions while allowing administrators to manage and monitor the support system.
 
-- Python 3.10+
-- XAMPP with MySQL running (Apache optional)
+## Key Features
 
-## Setup
+- **AI-Powered Customer Support:** Automatically responds to customer inquiries using NLP-based FAQ matching.
+- **Intelligent FAQ Matching:** Uses TF-IDF vectorization and cosine similarity to identify relevant knowledge-base responses.
+- **Customer Authentication:** Customer registration, login, and account management.
+- **Order Tracking:** Allows customers to check order statuses using their order codes.
+- **Knowledge Base Management:** Administrators can create, edit, and manage FAQs and chatbot responses.
+- **Human Support Escalation:** Enables customers to escalate unresolved inquiries to human support.
+- **Conversation Management:** Provides administrators with tools to monitor customer conversations.
+- **Analytics Dashboard:** Displays customer support metrics and chatbot performance insights.
+- **Chatbot Evaluation:** Evaluates the NLP engine using labelled samples and performance metrics such as accuracy, precision, recall, and F1-score.
 
-1. Create and activate a virtual environment.
+## Application Screenshots
 
-       python -m venv .venv
-       .venv\Scripts\activate      (Windows)
-       source .venv/bin/activate   (macOS / Linux)
+### 1. Landing Page
 
-2. Install dependencies.
+![SupportBot AI Landing Page](static/images/screenshots/01_landing_page.png)
 
-       pip install -r requirements.txt
+### 2. Customer Chat Interface
 
-3. Start MySQL from the XAMPP control panel.
+#### Business Hours Inquiry
 
-4. Import the schema into MySQL (phpMyAdmin > Import, or CLI).
+![Business Hours Response](static/images/screenshots/02_chat_business_hours.png)
 
-       mysql -u root -p < db/schema.sql
-       mysql -u root -p < db/seed_faqs.sql
+#### Delivery FAQ
 
-   The seed file contains the starter knowledge base content. It is regular
-   business information and can be edited or extended from the admin UI.
+![Delivery FAQ Response](static/images/screenshots/03_chat_delivery_faq.png)
 
-5. Copy `.env.example` to `.env` and set a strong `SECRET_KEY`.
+#### Fallback Response and Support Escalation
 
-6. Create the administrator account.
+![Fallback and Escalation](static/images/screenshots/04_chat_fallback_and_escalation.png)
 
-       flask --app app create-admin
+#### Order Tracking
 
-7. (Optional) Download NLTK corpora for lemmatisation. The pipeline works
-   without them but benefits from the improved lemmatiser.
+![Order Tracking](static/images/screenshots/05_chat_order_tracking.png)
 
-       python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet')"
+#### Invalid Order Code Handling
 
-8. Run the application.
+![Invalid Order Code](static/images/screenshots/06_chat_invalid_order_code.png)
 
-       flask --app app run --debug
+### 3. Administrative Dashboard
 
-   Open http://127.0.0.1:5000
+#### Dashboard Overview and KPIs
 
-## Usage
+![Admin Dashboard KPIs](static/images/screenshots/07_admin_dashboard_kpis.png)
 
-- Customers register, sign in and chat with the bot.
-- Order status is returned when a customer sends an order code in the format
-  `ORD-YYYY-NNNN` that belongs to their registered email address.
-- Administrators add order records under Admin > Orders, manage the knowledge
-  base under Admin > Knowledge Base, and review analytics under Admin > Dashboard.
-- Administrators add labelled samples under Admin > Evaluation to obtain
-  accuracy, precision, recall and F1 metrics for the NLP engine.
+#### Intent Analytics
 
-## Security
+![Dashboard Intent Analytics](static/images/screenshots/08_admin_dashboard_intents.png)
 
-- Passwords hashed with PBKDF2-SHA256.
-- Server-side and client-side input validation on registration and login.
-- Account lockout after repeated failed login attempts.
-- CSRF tokens on every state-changing request.
-- Parameterised SQL statements throughout.
-- Session cookies are HTTP-only and SameSite=Lax.
+### 4. Knowledge Base Management
+
+#### Knowledge Base Overview
+
+![Knowledge Base Overview](static/images/screenshots/09_knowledge_base_overview.png)
+
+#### FAQ Management
+
+![Knowledge Base FAQ List](static/images/screenshots/10_knowledge_base_faq_list.png)
+
+### 5. Order Management
+
+![Order Management](static/images/screenshots/11_order_management.png)
+
+### 6. Conversation Management
+
+![Conversation Management](static/images/screenshots/12_conversations_management.png)
+
+### 7. Human Support Escalations
+
+![Support Escalations](static/images/screenshots/13_escalations_management.png)
+
+### 8. Chatbot Evaluation
+
+![Chatbot Evaluation](static/images/screenshots/14_chatbot_evaluation.png)
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Web Framework | Flask |
+| Machine Learning / NLP | Scikit-learn, TF-IDF, Cosine Similarity |
+| Natural Language Processing | NLTK |
+| Database | MySQL |
+| Database Environment | XAMPP |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Frontend | HTML5, CSS3, JavaScript |
+| Version Control | Git, GitHub |
+
+## System Requirements
+
+- Python 3.10 or higher
+- XAMPP with MySQL
+- Git
+- Web browser
+- Visual Studio Code (recommended)
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/EmmaOgah/SupportBot-AI.git
+cd SupportBot-AI
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+**Windows**
+
+```bash
+.venv\Scripts\activate
+```
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure the Database
+
+1. Start MySQL from the XAMPP Control Panel.
+2. Open phpMyAdmin.
+3. Import the database schema:
+
+   `db/schema.sql`
+
+4. Import the starter FAQ data:
+
+   `db/seed_faqs.sql`
+
+The seed file contains starter knowledge-base information that can be extended or modified through the administrative interface.
+
+### 5. Configure Environment Variables
+
+Copy `.env.example` to `.env` and configure the required environment variables.
+
+Ensure you configure a secure `SECRET_KEY` and the appropriate database connection settings.
+
+**Never commit your `.env` file or expose your credentials publicly.**
+
+### 6. Create the Administrator Account
+
+```bash
+flask --app app create-admin
+```
+
+### 7. Download NLTK Resources (Optional)
+
+```bash
+python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet')"
+```
+
+These resources support improved text preprocessing and lemmatization.
+
+### 8. Run the Application
+
+```bash
+flask --app app run --debug
+```
+
+Open the application in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+## How the System Works
+
+1. A customer submits a message through the chatbot interface.
+2. The chatbot preprocesses the text.
+3. TF-IDF converts the text into numerical representations.
+4. Cosine similarity compares the incoming message against available FAQ questions.
+5. The system identifies the most relevant response.
+6. If the inquiry cannot be adequately resolved, the customer can access support escalation.
+7. Administrators manage FAQs, orders, conversations, escalations, and chatbot performance through the dashboard.
+
+## Order Tracking
+
+Customers can track orders by submitting an order code in the format:
+
+```text
+ORD-YYYY-NNNN
+```
+
+The system checks the order against the customer's registered email address before returning order information.
+
+## Security Features
+
+- PBKDF2-SHA256 password hashing
+- Server-side and client-side input validation
+- Account lockout following repeated failed login attempts
+- CSRF protection for state-changing requests
+- Parameterized SQL queries
+- HTTP-only session cookies
+- SameSite=Lax cookie configuration
+
+## Project Structure
+
+```text
+SupportBot-AI/
+│
+├── chatbot/                 # Chatbot and NLP logic
+├── db/                      # Database schema and seed data
+├── models/                  # Application models
+├── routes/                   # Application routes
+├── services/                  # Application services
+├── static/
+│   ├── images/
+│   │   └── screenshots/      # Application screenshots
+│   ├── css/
+│   └── js/
+├── templates/                 # HTML templates
+├── utils/                     # Helper utilities
+│
+├── app.py                     # Flask application entry point
+├── config.py                  # Application configuration
+├── database.py                # Database connection utilities
+├── requirements.txt            # Python dependencies
+├── .env.example               # Environment configuration template
+├── .gitignore
+└── README.md
+```
+
+## Future Improvements
+
+- Integration with external e-commerce platforms
+- More advanced NLP models and semantic search
+- Expanded chatbot training and evaluation datasets
+- Additional analytics and reporting capabilities
+- Real-time support agent communication
+- Deployment to a cloud hosting platform
+
+## Author
+
+**Emma Ogah**
+
+Computer Engineering | Data Science | Artificial Intelligence | Machine Learning
+
+GitHub: [EmmaOgah](https://github.com/EmmaOgah)
+
+---
+
+*SupportBot AI — Intelligent customer support through automation and NLP.*
