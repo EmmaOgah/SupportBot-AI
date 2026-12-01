@@ -20,6 +20,67 @@ The chatbot uses TF-IDF vectorization and cosine similarity to identify the most
 - **Analytics Dashboard:** Displays customer support metrics and chatbot performance insights.
 - **Chatbot Evaluation:** Evaluates the NLP engine using labelled samples and performance metrics such as accuracy, precision, recall, and F1-score.
 
+## NLP Model Evaluation
+
+SupportBot AI's NLP engine was evaluated using a manually labelled dataset of 36 customer queries across 12 FAQ intent categories. Each category contains 3 evaluation samples with varied customer wording.
+
+The evaluation measures how effectively the chatbot maps customer queries to the expected FAQ intent using its NLP-based matching system.
+
+### Evaluation Metrics
+
+| Metric | Baseline Score |
+|---|---:|
+| Evaluation Samples | 36 |
+| Accuracy | 69.44% |
+| Macro Precision | 70.38% |
+| Macro Recall | 64.10% |
+| Macro F1-score | 64.84% |
+| Weighted F1-score | 70.24% |
+| Average Confidence | 63.89% |
+| Fallback Rate | 2.78% |
+
+### Per-Class Performance
+
+| FAQ Intent | Precision | Recall | F1-score |
+|---|---:|---:|---:|
+| Business Hours | 100% | 100% | 100% |
+| Delivery Duration | 50% | 66.67% | 57.14% |
+| Delivery Coverage | 100% | 33.33% | 50% |
+| Payment Methods | 75% | 100% | 85.71% |
+| Product Catalogue | 66.67% | 66.67% | 66.67% |
+| Installation Services | 50% | 33.33% | 40% |
+| Return Policy | 66.67% | 66.67% | 66.67% |
+| Refund Processing | 100% | 66.67% | 80% |
+| Order Tracking | 40% | 66.67% | 50% |
+| Greeting | 100% | 100% | 100% |
+| Human Agent | 100% | 66.67% | 80% |
+| Order Cancellation | 66.67% | 66.67% | 66.67% |
+
+### Evaluation Screenshots
+
+#### Overall Metrics
+
+![NLP Evaluation Metrics](static/images/screenshots/15_evaluation_metrics.png)
+
+#### Per-Class Metrics
+
+![Per-Class NLP Metrics](static/images/screenshots/16_evaluation_per_class_metrics.png)
+
+#### Prediction Details
+
+![NLP Prediction Details](static/images/screenshots/17_evaluation_prediction_details.png)
+
+### Evaluation Insights
+
+- Business Hours and Greeting achieved perfect F1-scores in this baseline evaluation.
+- Payment Methods demonstrated strong performance with an F1-score of 85.71%.
+- Delivery Coverage, Order Tracking, and Installation Services showed opportunities for improvement.
+- Some customer queries were misclassified between similar FAQ intents, indicating intent overlap and the need for more varied training and evaluation examples.
+
+### Limitations
+
+This baseline evaluation uses a small, manually constructed dataset of 36 queries (3 samples per intent). The results provide an initial performance snapshot and should not be interpreted as a definitive measure of real-world performance. Further evaluation using a larger and more diverse dataset is required.
+
 ## Application Screenshots
 
 ### 1. Landing Page
