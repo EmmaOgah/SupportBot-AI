@@ -22,24 +22,32 @@ The chatbot uses TF-IDF vectorization and cosine similarity to identify the most
 
 ## NLP Model Evaluation
 
-SupportBot AI's NLP engine was evaluated using a manually labelled dataset of 36 customer queries across 12 FAQ intent categories. Each category contains 3 evaluation samples with varied customer wording.
+SupportBot AI's NLP engine was evaluated using a manually labelled dataset of 36 customer queries across 12 FAQ intent categories. Each category contains 3 evaluation samples.
 
-The evaluation measures how effectively the chatbot maps customer queries to the expected FAQ intent using its NLP-based matching system.
+The evaluation measures how effectively the chatbot maps customer queries to the expected FAQ intent using its TF-IDF-based matching system and cosine similarity.
 
-### Evaluation Metrics
+### Baseline and Improved Evaluation Results
 
-| Metric | Baseline Score |
-|---|---:|
-| Evaluation Samples | 36 |
-| Accuracy | 69.44% |
-| Macro Precision | 70.38% |
-| Macro Recall | 64.10% |
-| Macro F1-score | 64.84% |
-| Weighted F1-score | 70.24% |
-| Average Confidence | 63.89% |
-| Fallback Rate | 2.78% |
+The following table compares the original evaluation results with the improved version after expanding the FAQ knowledge base and updating text preprocessing.
 
-### Per-Class Performance
+| Metric | Baseline Score | Improved Score |
+|---|---:|---:|
+| Evaluation Samples | 36 | 36 |
+| Accuracy | 69.44% | 86.11% |
+| Macro Precision | 70.38% | 90.83% |
+| Macro Recall | 64.10% | 86.11% |
+| Macro F1-score | 64.84% | 87.26% |
+| Weighted F1-score | 70.24% | 87.26% |
+| Average Confidence | 63.89% | 63.85% |
+| Fallback Rate | 2.78% | 0.00% |
+
+Accuracy increased from 69.44% to 86.11%, representing an improvement of 16.67 percentage points. Correct predictions increased from 25 to 31 out of 36 samples.
+
+The accuracy improvement followed the addition of 48 alternative FAQ patterns across the 12 existing categories. Negation preservation was also retained as a preprocessing improvement, although it did not independently change the baseline metrics on these 36 samples.
+
+### Baseline Per-Class Performance
+
+The following table shows the original per-class evaluation results before the knowledge-base improvements.
 
 | FAQ Intent | Precision | Recall | F1-score |
 |---|---:|---:|---:|
@@ -56,7 +64,9 @@ The evaluation measures how effectively the chatbot maps customer queries to the
 | Human Agent | 100% | 66.67% | 80% |
 | Order Cancellation | 66.67% | 66.67% | 66.67% |
 
-### Evaluation Screenshots
+### Baseline Evaluation Screenshots
+
+The following screenshots document the original baseline evaluation before the knowledge-base improvements.
 
 #### Overall Metrics
 
@@ -70,16 +80,31 @@ The evaluation measures how effectively the chatbot maps customer queries to the
 
 ![NLP Prediction Details](static/images/screenshots/17_evaluation_prediction_details.png)
 
-### Evaluation Insights
+### Additional Challenge-Set Validation
 
-- Business Hours and Greeting achieved perfect F1-scores in this baseline evaluation.
-- Payment Methods demonstrated strong performance with an F1-score of 85.71%.
-- Delivery Coverage, Order Tracking, and Installation Services showed opportunities for improvement.
-- Some customer queries were misclassified between similar FAQ intents, indicating intent overlap and the need for more varied training and evaluation examples.
+A separate challenge set of 36 customer queries was used to explore how the chatbot handles alternative customer expressions across the 12 FAQ categories.
 
-### Limitations
+| Metric | Result |
+|---|---:|
+| Evaluation Samples | 36 |
+| Accuracy | 63.89% |
+| Macro Precision | 71.53% |
+| Macro Recall | 63.89% |
+| Macro F1-score | 62.94% |
 
-This baseline evaluation uses a small, manually constructed dataset of 36 queries (3 samples per intent). The results provide an initial performance snapshot and should not be interpreted as a definitive measure of real-world performance. Further evaluation using a larger and more diverse dataset is required.
+These results indicate that the chatbot still has difficulty handling some unfamiliar expressions and distinguishing between similar FAQ intents.
+
+**Evaluation caveat:** The challenge queries were developed after reviewing errors in the original evaluation. Consequently, this is an exploratory validation exercise rather than an independent, unbiased test of generalisation.
+
+### Evaluation Insights and Limitations
+
+- Expanding the FAQ knowledge base improved performance on the original evaluation dataset.
+- Preserving negation words helps retain important meaning during text preprocessing.
+- Delivery, returns, refunds, installation, and order-related questions still present opportunities for improvement.
+- The original evaluation dataset contains only 36 manually constructed samples, with 3 examples per intent.
+- The challenge-set results show that performance on the original evaluation does not necessarily translate to unfamiliar customer wording.
+- Further testing with a larger, independently collected dataset is required before making claims about real-world performance.
+- Word-level TF-IDF and cosine similarity remain the selected matching approach. Experimental character-based and hybrid approaches were not adopted because they did not provide consistent improvements.
 
 ## Application Screenshots
 
@@ -214,6 +239,12 @@ pip install -r requirements.txt
 4. Import the starter FAQ data:
 
    `db/seed_faqs.sql`
+
+5. Import the expanded FAQ patterns:
+
+   `db/add_nlp_faq_patterns.sql`
+
+Run this migration after importing the schema and starter FAQ data. It adds 48 alternative FAQ patterns across the 12 existing FAQ categories. The migration checks for existing patterns before inserting, preventing duplicates when it is run again.
 
 The seed file contains starter knowledge-base information that can be extended or modified through the administrative interface.
 
